@@ -16,19 +16,18 @@ spec:
         app: nginx
     spec:
       containers:
-      - name: nginx
-        image: nginx
-      env:
-      - name: my-var--from-Config
-        valueFrom:
-          configMapKeyRef:
-          name: my-var-config
-          key: name
-      - name: mypassword
-        valueFrom:
-          secretKeyFrom:
-
-          name: my-pass-secret
-          key: password
-        ports:
-        - containerPort: 80
+        - name: nginx
+          image: nginx
+          env:
+            - name: USERNAME
+              valueFrom:
+                configMapKeyRef:
+                  name: my-var-config
+                  key: name
+            - name: MYPASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: my-pass-secret
+                  key: password
+          ports:
+            - containerPort: 80

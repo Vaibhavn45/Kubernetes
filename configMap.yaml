@@ -1,9 +1,8 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: my-var-Config
+  name: my-var-config
   namespace: mywork
 data:
   name: vaibhav
   department: devops
-  password: admin123
