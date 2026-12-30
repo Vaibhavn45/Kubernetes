@@ -1,14 +1,13 @@
-apiVersion : v1
+apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: mypv
-  namespace: mywork
+  name: my-pv
 spec:
   capacity:
-    storage: 5GB
-  volumeMode:
-   - ReadWriteOnce
-  PersistentVolumeReclaimPolicy: Retain
-  storageClassName: standard
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
   hostPath:
-   path: /mnt/data
+    path: /mnt/data

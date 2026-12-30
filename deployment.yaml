@@ -18,6 +18,8 @@ spec:
       containers:
         - name: httpd
           image: httpd
+          ports:
+            - containerPort: 80
           env:
             - name: USERNAME
               valueFrom:
@@ -29,16 +31,10 @@ spec:
                 secretKeyRef:
                   name: my-pass-secret
                   key: password
-          ports:
-            - containerPort: 80
-
-          volumeMount:
-           - name: hostpath-storage
-             mountPathh: "usr/local/apache2/htdocs/"
-
+          volumeMounts:
+            - name: hostpath-storage
+              mountPath: /usr/local/apache2/htdocs/
       volumes:
-       - name: hostpath-storage
-         persistentVolumeClaim:
-           claimName: mypvc
-
-      
+        - name: hostpath-storage
+          persistentVolumeClaim:
+            claimName: mypvc
