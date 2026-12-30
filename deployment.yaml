@@ -4,20 +4,20 @@ metadata:
   name: nginx-deployment
   namespace: mywork
   labels:
-    app: nginx
+    app: httpd
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: nginx
+      app: httpd
   template:
     metadata:
       labels:
-        app: nginx
+        app: httpd
     spec:
       containers:
-        - name: nginx
-          image: nginx
+        - name: httpd
+          image: httpd
           env:
             - name: USERNAME
               valueFrom:
@@ -31,3 +31,14 @@ spec:
                   key: password
           ports:
             - containerPort: 80
+
+          volumeMount:
+           - name: hostpath-storage
+             mountPathh: "usr/local/apache2/htdocs/"
+
+      volumes:
+       - name: hostpath-storage
+         persistentVolumeClaim:
+           claimName: mypvc
+
+      
